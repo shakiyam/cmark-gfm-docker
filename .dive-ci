@@ -1,0 +1,6 @@
+# TODO: Remove this file to restore dive's default thresholds once base image includes libzstd1 >= 1.5.7+dfsg-1+deb13u1 (CVE-2026-124851)
+# Temporarily raises highestUserWastedPercent from the default 0.1 to 0.9 because the libzstd1 upgrade wastes ~1.7 MB, ~86% of the small user layers
+rules:
+  lowestEfficiency: 0.9
+  highestWastedBytes: disabled
+  highestUserWastedPercent: 0.9
