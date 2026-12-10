@@ -1,6 +1,0 @@
-# TODO: Remove this file to restore dive's default thresholds once base image includes libzstd1 >= 1.5.7+dfsg-1+deb13u1 (CVE-2026-124851) and libssl3t64 >= 3.5.10-1~deb13u1 (CVE-2026-107494, CVE-2026-124709)
-# Temporarily disables highestUserWastedPercent because the libzstd1 and OpenSSL upgrades waste ~18 MB, ~177% of the small user layers, beyond the rule's maximum of 1.0
-rules:
-  lowestEfficiency: 0.9
-  highestWastedBytes: disabled
-  highestUserWastedPercent: disabled
