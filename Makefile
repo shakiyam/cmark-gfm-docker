@@ -8,9 +8,9 @@ ALL_TARGETS := $(shell grep -E -o ^[0-9A-Za-z_-]+: $(MAKEFILE_LIST) | sed 's/://
 
 all: check_for_updates format lint build trivy test install ## Check for updates, format, lint, build, scan image, test, and install
 
-actionlint: ## Lint GitHub Actions workflow files
+arbitre: ## Lint GitHub Actions workflow files
 	@echo -e "\033[36m$@\033[0m"
-	@./tools/actionlint.sh
+	@./tools/arbitre.sh
 
 build: ## Build Docker image
 	@echo -e "\033[36m$@\033[0m"
@@ -61,7 +61,7 @@ install: ## Install cmark-gfm
 	@sudo mkdir -p /usr/local/share/man/man1
 	@curl -L# https://raw.githubusercontent.com/github/cmark-gfm/master/man/man1/cmark-gfm.1 | sudo tee /usr/local/share/man/man1/cmark-gfm.1 >/dev/null
 
-lint: actionlint hadolint markdownlint shellcheck zizmor ## Run all linting
+lint: arbitre hadolint markdownlint shellcheck zizmor ## Run all linting
 
 markdownlint: ## Lint Markdown files
 	@echo -e "\033[36m$@\033[0m"
@@ -90,7 +90,7 @@ trivy_published: ## Scan published Docker image for vulnerabilities
 
 yamlfmt: ## Format YAML files
 	@echo -e "\033[36m$@\033[0m"
-	@./tools/yamlfmt.sh .github/zizmor.yml .github/workflows/*.yml
+	@./tools/yamlfmt.sh .github/arbitre.yml .github/zizmor.yml .github/workflows/*.yml
 
 zizmor: ## Lint GitHub Actions workflows for security issues
 	@echo -e "\033[36m$@\033[0m"
